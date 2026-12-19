@@ -1,3 +1,4 @@
+import { getCacheDrift } from './cache-drift';
 import { assertSupportedTypeScript, LogLevel, PatchError } from '../system';
 import chalk from 'chalk';
 import { getTsPackage } from '../ts-package';
@@ -59,6 +60,10 @@ export function check(moduleNameOrNames?: string | string[], opts?: Partial<Inst
         `${chalk.blueBright(moduleName)} is patched with ts-patch version ` +
         `${chalk[isOutdated ? 'redBright' : 'blueBright'](patchDetail.tspVersion)} ${isOutdated ? '(out of date)' : ''}`
       ]);
+      if (options.logLevel >= LogLevel.verbose && !options.skipCache) {
+        const drift = getCacheDrift(tsModule);
+        if (drift) log([ '!', drift ], LogLevel.verbose);
+      }
     } else log([ '-', `${chalk.blueBright(moduleName)} is not patched.` ]);
 
     res[moduleName] = patchDetail;

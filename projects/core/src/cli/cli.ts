@@ -61,7 +61,7 @@ export function run(opt?: { cmdArgs?: string }) {
           return actions.unpatch(args._.slice(1).join(' '), options);
 
         case 'check':
-          return actions.check(undefined, options);
+          return actions.check(undefined, { ...options, skipCache: options.skipCache || args.cache === false });
 
         case 'clear-cache':
           const cacheRoot = getCacheRoot();

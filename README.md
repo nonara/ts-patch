@@ -331,6 +331,17 @@ For all available options, see the `PluginPackageConfig` type in [plugin-types.t
 
 # Advanced Options
 
+**(cli) `ts-patch check --verbose`**
+
+When a patched JavaScript module and its local cached copy have the same patch header,
+a warning reports the first differing line. Insertions use installed line numbers and
+deletions use cached line numbers. This can help diagnose local edits after installation.
+The cache is a local comparison point, not a trusted integrity check. The warning does
+not change the exit status or print source.
+
+Use `--no-cache` to skip the comparison. Missing snapshots and files above 16 MiB are
+skipped. Large changes can produce a warning without a line number.
+
 **(env) `TSP_SKIP_CACHE`**
 
 Skips patch cache when patching via cli or live compiler.
